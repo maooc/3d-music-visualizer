@@ -11,40 +11,114 @@
     
     <div id="controls">
         <h2>3D音乐可视化器</h2>
-        <p>上传音频文件或使用麦克风</p>
+        <p id="status">请选择音频源开始</p>
         
-        <div class="control-group">
-            <input type="file" id="audioFile" accept="audio/*">
-            <label for="audioFile" class="btn">选择音频文件</label>
+        <div class="control-section">
+            <h3>音频源</h3>
+            <div class="control-group">
+                <input type="file" id="audioFile" accept="audio/*">
+                <label for="audioFile" class="btn">选择音频文件</label>
+            </div>
+            
+            <div class="control-group">
+                <button id="micBtn" class="btn">使用麦克风</button>
+            </div>
         </div>
         
-        <div class="control-group">
-            <button id="micBtn" class="btn">使用麦克风</button>
+        <div class="control-section">
+            <h3>基础设置</h3>
+            <div class="control-group">
+                <label>可视化模式</label>
+                <select id="visualMode">
+                    <option value="bars">频谱柱状图</option>
+                    <option value="wave">波形图</option>
+                    <option value="sphere">球形频谱</option>
+                    <option value="particles">粒子系统</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label>颜色主题</label>
+                <select id="colorTheme">
+                    <option value="rainbow">彩虹</option>
+                    <option value="fire">火焰</option>
+                    <option value="ocean">海洋</option>
+                    <option value="neon">霓虹</option>
+                </select>
+            </div>
         </div>
         
-        <div class="control-group">
-            <label>可视化模式</label>
-            <select id="visualMode">
-                <option value="bars">频谱柱状图</option>
-                <option value="wave">波形图</option>
-                <option value="sphere">球形频谱</option>
-                <option value="particles">粒子系统</option>
-            </select>
+        <div class="control-section">
+            <h3>模板管理</h3>
+            <div class="control-group">
+                <input type="text" id="templateName" placeholder="输入模板名称">
+            </div>
+            <div class="control-group template-actions">
+                <button id="saveTemplateBtn" class="btn btn-small">保存模板</button>
+            </div>
+            <div class="control-group">
+                <select id="templateSelect">
+                    <option value="">选择已保存的模板...</option>
+                </select>
+            </div>
+            <div class="control-group template-actions">
+                <button id="loadTemplateBtn" class="btn btn-small">加载</button>
+                <button id="deleteTemplateBtn" class="btn btn-small btn-danger">删除</button>
+            </div>
         </div>
         
-        <div class="control-group">
-            <label>颜色主题</label>
-            <select id="colorTheme">
-                <option value="rainbow">彩虹</option>
-                <option value="fire">火焰</option>
-                <option value="ocean">海洋</option>
-                <option value="neon">霓虹</option>
-            </select>
+        <button id="toggleParamsBtn" class="btn btn-secondary">
+            <span>高级参数设置</span>
+            <span class="toggle-icon">▼</span>
+        </button>
+    </div>
+    
+    <div id="paramsPanel" class="collapsed">
+        <h3>参数编辑面板</h3>
+        
+        <div class="param-group">
+            <label>响应灵敏度 <span class="param-value" id="sensitivityValue">1.5</span></label>
+            <input type="range" id="sensitivity" min="0.1" max="5" step="0.1" value="1.5">
         </div>
         
-        <div class="control-group">
-            <label>灵敏度</label>
-            <input type="range" id="sensitivity" min="0.5" max="3" step="0.1" value="1.5">
+        <div class="param-group">
+            <label>粒子大小 <span class="param-value" id="particleSizeValue">0.30</span></label>
+            <input type="range" id="particleSize" min="0.1" max="2" step="0.1" value="0.3">
+        </div>
+        
+        <div class="param-group">
+            <label>粒子数量 <span class="param-value" id="particleCountValue">2000</span></label>
+            <input type="range" id="particleCount" min="500" max="5000" step="100" value="2000">
+        </div>
+        
+        <div class="param-group">
+            <label>柱状图高度 <span class="param-value" id="barHeightValue">30</span></label>
+            <input type="range" id="barHeight" min="10" max="60" step="5" value="30">
+        </div>
+        
+        <div class="param-group">
+            <label>波形振幅 <span class="param-value" id="waveAmplitudeValue">20</span></label>
+            <input type="range" id="waveAmplitude" min="5" max="50" step="5" value="20">
+        </div>
+        
+        <div class="param-group">
+            <label>球体半径 <span class="param-value" id="sphereRadiusValue">20</span></label>
+            <input type="range" id="sphereRadius" min="10" max="40" step="5" value="20">
+        </div>
+        
+        <div class="param-group">
+            <label>旋转速度 <span class="param-value" id="rotationSpeedValue">0.10</span></label>
+            <input type="range" id="rotationSpeed" min="0" max="1" step="0.05" value="0.1">
+        </div>
+        
+        <div class="param-group">
+            <label>颜色强度 <span class="param-value" id="colorIntensityValue">0.50</span></label>
+            <input type="range" id="colorIntensity" min="0" max="1" step="0.1" value="0.5">
+        </div>
+        
+        <div class="param-group">
+            <label>运动拖尾 <span class="param-value" id="motionTrailValue">0.60</span></label>
+            <input type="range" id="motionTrail" min="0.1" max="1" step="0.1" value="0.6">
         </div>
     </div>
     
