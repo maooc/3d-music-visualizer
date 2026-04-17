@@ -10,46 +10,135 @@
     <div id="container"></div>
     
     <div id="controls">
-        <h2>3D音乐可视化器</h2>
-        <p>上传音频文件或使用麦克风</p>
-        
-        <div class="control-group">
-            <input type="file" id="audioFile" accept="audio/*">
-            <label for="audioFile" class="btn">选择音频文件</label>
+        <div class="panel-header">
+            <h2>3D音乐可视化器</h2>
+            <button id="togglePanel" class="toggle-btn">−</button>
         </div>
         
-        <div class="control-group">
-            <button id="micBtn" class="btn">使用麦克风</button>
-        </div>
-        
-        <div class="control-group">
-            <label>可视化模式</label>
-            <select id="visualMode">
-                <option value="bars">频谱柱状图</option>
-                <option value="wave">波形图</option>
-                <option value="sphere">球形频谱</option>
-                <option value="particles">粒子系统</option>
-            </select>
-        </div>
-        
-        <div class="control-group">
-            <label>颜色主题</label>
-            <select id="colorTheme">
-                <option value="rainbow">彩虹</option>
-                <option value="fire">火焰</option>
-                <option value="ocean">海洋</option>
-                <option value="neon">霓虹</option>
-            </select>
-        </div>
-        
-        <div class="control-group">
-            <label>灵敏度</label>
-            <input type="range" id="sensitivity" min="0.5" max="3" step="0.1" value="1.5">
+        <div id="panelContent">
+            <div class="section">
+                <div class="section-title">音频源</div>
+                <div class="control-group">
+                    <input type="file" id="audioFile" accept="audio/*">
+                    <label for="audioFile" class="btn">选择音频文件</label>
+                </div>
+                
+                <div class="control-group">
+                    <button id="micBtn" class="btn">使用麦克风</button>
+                </div>
+                
+                <div id="audioStatus" class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span class="status-text">未连接</span>
+                </div>
+                
+                <div id="volumeMeter" class="volume-meter">
+                    <div class="volume-bar"></div>
+                    <div class="volume-label">音量</div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">可视化模式</div>
+                <div class="control-group">
+                    <select id="visualMode">
+                        <option value="bars">频谱柱状图</option>
+                        <option value="wave">波形图</option>
+                        <option value="sphere">球形频谱</option>
+                        <option value="particles">粒子系统</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">颜色设置</div>
+                <div class="control-group">
+                    <label>颜色主题</label>
+                    <select id="colorTheme">
+                        <option value="rainbow">彩虹</option>
+                        <option value="fire">火焰</option>
+                        <option value="ocean">海洋</option>
+                        <option value="neon">霓虹</option>
+                        <option value="custom">自定义</option>
+                    </select>
+                </div>
+                
+                <div id="customColorPanel" class="custom-color-panel hidden">
+                    <div class="control-group">
+                        <label>起始颜色</label>
+                        <input type="color" id="colorStart" value="#ff0000">
+                    </div>
+                    <div class="control-group">
+                        <label>结束颜色</label>
+                        <input type="color" id="colorEnd" value="#0000ff">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">效果参数</div>
+                
+                <div class="control-group">
+                    <label>灵敏度 <span id="sensitivityValue">1.5</span></label>
+                    <input type="range" id="sensitivity" min="0.5" max="3" step="0.1" value="1.5">
+                </div>
+                
+                <div class="control-group">
+                    <label>粒子大小 <span id="particleSizeValue">0.3</span></label>
+                    <input type="range" id="particleSize" min="0.1" max="2" step="0.1" value="0.3">
+                </div>
+                
+                <div class="control-group">
+                    <label>运动速度 <span id="motionSpeedValue">1.0</span></label>
+                    <input type="range" id="motionSpeed" min="0.1" max="3" step="0.1" value="1.0">
+                </div>
+                
+                <div class="control-group">
+                    <label>旋转速度 <span id="rotationSpeedValue">1.0</span></label>
+                    <input type="range" id="rotationSpeed" min="0" max="3" step="0.1" value="1.0">
+                </div>
+                
+                <div class="control-group">
+                    <label>响应曲线</label>
+                    <select id="responseCurve">
+                        <option value="linear">线性</option>
+                        <option value="easeIn">缓入</option>
+                        <option value="easeOut">缓出</option>
+                        <option value="easeInOut">缓入缓出</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <label>平滑度 <span id="smoothnessValue">0.8</span></label>
+                    <input type="range" id="smoothness" min="0" max="0.95" step="0.05" value="0.8">
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">模板管理</div>
+                <div class="control-group">
+                    <input type="text" id="templateName" placeholder="模板名称" class="text-input">
+                </div>
+                <div class="button-group">
+                    <button id="saveTemplate" class="btn btn-secondary">保存模板</button>
+                    <button id="loadTemplate" class="btn btn-secondary">加载模板</button>
+                </div>
+                <div class="control-group">
+                    <select id="templateList">
+                        <option value="">选择已保存的模板</option>
+                    </select>
+                </div>
+                <div class="button-group">
+                    <button id="deleteTemplate" class="btn btn-danger">删除模板</button>
+                    <button id="resetDefault" class="btn btn-secondary">恢复默认</button>
+                </div>
+            </div>
         </div>
     </div>
     
     <div id="info">
         <span id="fps">FPS: 0</span>
+        <span id="audioMode"></span>
     </div>
     
     <script type="module" src="src/main.js"></script>
