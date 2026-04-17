@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D音乐可视化器</title>
+    <link rel="stylesheet" href="src/main.css">
+</head>
+<body>
+    <div id="container"></div>
+    
+    <div id="controls">
+        <h2>3D音乐可视化器</h2>
+        <p>上传音频文件或使用麦克风</p>
+        
+        <div class="control-group">
+            <input type="file" id="audioFile" accept="audio/*">
+            <label for="audioFile" class="btn">选择音频文件</label>
+        </div>
+        
+        <div class="control-group">
+            <button id="micBtn" class="btn">使用麦克风</button>
+        </div>
+        
+        <div class="control-group">
+            <label>可视化模式</label>
+            <select id="visualMode">
+                <option value="bars">频谱柱状图</option>
+                <option value="wave">波形图</option>
+                <option value="sphere">球形频谱</option>
+                <option value="particles">粒子系统</option>
+            </select>
+        </div>
+        
+        <div class="control-group">
+            <label>颜色主题</label>
+            <select id="colorTheme">
+                <option value="rainbow">彩虹</option>
+                <option value="fire">火焰</option>
+                <option value="ocean">海洋</option>
+                <option value="neon">霓虹</option>
+            </select>
+        </div>
+        
+        <div class="control-group">
+            <label>灵敏度</label>
+            <input type="range" id="sensitivity" min="0.5" max="3" step="0.1" value="1.5">
+        </div>
+    </div>
+    
+    <div id="info">
+        <span id="fps">FPS: 0</span>
+    </div>
+    
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
